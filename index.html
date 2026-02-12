@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13th Monthsary Love Letter</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        font-family: 'Georgia', serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .letter {
+        position: absolute;
+        width: 90%;
+        max-width: 700px;
+        height: 85vh;
+        background: #ffffff;
+        top: 7%;
+        left: 5%;
+        padding: 40px;
+        overflow-y: auto;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+        border-radius: 16px;
+        display: none;
+        animation: fadeIn 1.2s ease forwards;
+        z-index: 3;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(40px);} 
+        to {opacity: 1; transform: translateY(0);} 
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 32px;
+        color: #ff4d6d;
+    }
+
+    p {
+        line-height: 1.8;
+        font-size: 16px;
+        color: #444;
+    }
+
+    .floating-heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        color: rgba(255, 77, 109, 0.7);
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    #clickText {
+        font-size: 28px;
+        color: #ff4d6d;
+        text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+        animation: glow 1.5s infinite alternate;
+        cursor: pointer;
+    }
+
+    @keyframes glow {
+        from {text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;}
+        to {text-shadow: 0 0 20px #ff9bb5, 0 0 40px #ff9bb5, 0 0 60px #ff9bb5;}
+    }
+
+    #passwordContainer {
+        margin-top: 20px;
+    }
+
+    #hint {
+        font-size: 14px;
+        color: #ff4d6d;
+        margin-top: 5px;
+    }
+
+    input[type=password] {
+        padding: 8px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        text-align: center;
+    }
+
+    button {
+        margin-left: 10px;
+        padding: 8px 12px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: none;
+        background-color: #ff4d6d;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" loop autoplay></audio>
+
+<div class="container">
+    <div id="clickText" onclick="showPasswordPrompt()">Click Me, My Love 💕</div>
+    <div id="passwordContainer" style="display:none;">
+        <input type="password" id="passwordInput" placeholder="Enter 6-digit password">
+        <button onclick="checkPassword()">Open</button>
+        <div id="hint">Hint: the day I said Yesss💕</div>
+    </div>
+</div>
+
+<div class="letter" id="letter">
+    <h1>My Love,</h1>
+    <p>Happy 13th monthsary adi love.</p>
+
+    <p>Murag dali ra kaayo ang time pero at the same time, daghan na kaayo ta’g memories together. From random laughs, arcade dates, small tampo moments, taman sa deep late-night talks — tanan na butang with you feels special.</p>
+
+    <p>Thank you for being my peace in this chaotic world. Thank you for your patience, for understanding me even when I’m moody or overthinking. Thank you for choosing me every single day, even when things aren’t perfect. Kay kabalo ko, dili man gyud perfect ang relationship, pero as long as we choose each other, kaya ra gyud.</p>
+
+    <p>Kabalo ka, every time mahisgutan nato ang marriage or proposal, ma-remind ko sa imong ginasulti sauna nga dili pa ka mo-buy ug ring or dili pa ka ganahan mo-hisgot ana kay sayo pa kaayo. I won’t lie, usahay maka-overthink ko. Maka-huna huna ko nga basin dili pa ka sure. Pero kadtong time nga imong gi-ilisan to nga phrase ug “puhon,” something changed in me. That word gave me comfort. It made me feel hopeful dili kay tungod sa marriage pero tungod kay somehow ga huna-huna ka nga kita na jud mag-uban sa future.</p>
+
+    <p>And honestly, maskin unsa pa imong desisyon in the future — with or without a ring — I will always choose you. Because for me, it’s not just about the ring or the proposal. It’s about us. It’s about the love, the effort, the growth, and the life we are building together step by step.</p>
+
+    <p>You make my ordinary days exciting. Even simple things feel different basta ikaw akong kauban. Ikaw akong safe place, akong favorite person, akong best friend, ug akong love.</p>
+
+    <p>I’m so proud of us — sa growth nato, sa effort nato, sa love nga padayon natong gina-build. And I pray nga this is just the beginning. More months, more years, more memories together. I want to keep building a future with you — steady, genuine, and full of love. I miss you so so much, gimingaw na kaayo ko nimo jud adi pero I know nga temporary ra ning atong LDR ug mag-uban na ta puhon in God's perfect time.</p>
+
+    <p><strong>Happy 13th monthsary, my favorite person. I love you more than words can explain, and I’ll keep loving you more each day.</strong></p>
+</div>
+
+<script>
+function showPasswordPrompt() {
+    document.getElementById('clickText').style.display = 'none';
+    document.getElementById('passwordContainer').style.display = 'block';
+}
+
+function checkPassword() {
+    const password = document.getElementById('passwordInput').value;
+    if(password === '011325') {
+        document.getElementById('passwordContainer').style.display = 'none';
+        showLetter();
+    } else {
+        alert('Wrong password! Try again.');
+    }
+}
+
+function showLetter() {
+    const letter = document.getElementById('letter');
+    letter.style.display = 'block';
+
+    // Fade out music
+    const music = document.getElementById('bgMusic');
+    let volume = music.volume;
+    const fadeAudio = setInterval(() => {
+        if(volume > 0.50){
+            volume -= 0.50;
+            music.volume = volume;
+        } else {
+            music.pause();
+            clearInterval(fadeAudio);
+        }
+    }, 100);
+}
+
+// Create floating hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
